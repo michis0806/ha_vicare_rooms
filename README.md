@@ -1,7 +1,15 @@
 # ViCare Rooms (`vicare_rooms`)
 
-[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=michis0806&repository=ha_vicare_rooms&category=integration)
-[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vicare_rooms)
+> [!WARNING]
+> **Retired – no longer developed.** Home Assistant's official
+> [Viessmann ViCare integration](https://www.home-assistant.io/integrations/vicare/)
+> now provides the Smart RoomControl room sensors itself. Please use the core
+> integration and remove ViCare Rooms via HACS. This repository stays available
+> for reference only.
+>
+> **Eingestellt – keine Weiterentwicklung.** Die offizielle ViCare-Integration von
+> Home Assistant stellt die Raumsensoren des Smart RoomControl inzwischen selbst
+> bereit. Bitte nutze die Core-Integration und entferne ViCare Rooms über HACS.
 
 Home Assistant custom integration that exposes **per-room temperature, humidity
 and heating setpoints** from a Viessmann **Smart RoomControl** (ViCare room control)
