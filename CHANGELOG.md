@@ -5,6 +5,15 @@ All notable changes to this integration are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-25
+
+### Deprecated
+
+- Final release. ViCare Rooms is no longer maintained. Home Assistant 2026.12.0
+  and newer provide room temperature, humidity, window and condensation risk in
+  the core ViCare integration. The normal and reduced setpoint sensors have no
+  core replacement. See the README for migration steps. No functional changes.
+
 ## [2.2.0] - 2026-11-03
 
 ### Added
@@ -121,3 +130,5 @@ Initial release. This version was never tagged.
 [2.1.0]: https://github.com/michis0806/ha_vicare_rooms/compare/v2.0.1...v2.1.0
 
 [2.2.0]: https://github.com/michis0806/ha_vicare_rooms/compare/v2.1.0...v2.2.0
+
+[2.2.1]: https://github.com/michis0806/ha_vicare_rooms/compare/v2.2.0...v2.2.1
