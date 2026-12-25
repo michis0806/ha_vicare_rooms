@@ -1,15 +1,43 @@
 # ViCare Rooms (`vicare_rooms`)
 
 > [!WARNING]
-> **Retired – no longer developed.** Home Assistant's official
+> **Deprecated, no longer maintained.** Use Home Assistant's built-in
 > [Viessmann ViCare integration](https://www.home-assistant.io/integrations/vicare/)
-> now provides the Smart RoomControl room sensors itself. Please use the core
-> integration and remove ViCare Rooms via HACS. This repository stays available
-> for reference only.
+> instead. **From Home Assistant 2026.12.0** it provides, per Smart RoomControl
+> room: **temperature**, **humidity**, **window** (open-window detection) and
+> **condensation risk**.
 >
-> **Eingestellt – keine Weiterentwicklung.** Die offizielle ViCare-Integration von
-> Home Assistant stellt die Raumsensoren des Smart RoomControl inzwischen selbst
-> bereit. Bitte nutze die Core-Integration und entferne ViCare Rooms über HACS.
+> **Not provided by the core integration** (checked against 2026.12.3 and the
+> development branch on 2026-12-25):
+>
+> - the **Normal temperature** and **Reduced temperature** setpoint sensors. There
+>   is no replacement. If your dashboards or automations need them, keep that in
+>   mind before removing ViCare Rooms.
+> - RoomControl devices with the model `E3_RoomControl_One_522`, which the core
+>   integration skips as unsupported.
+>
+> ### Migration
+>
+> 1. Update Home Assistant to 2026.12.0 or newer.
+> 2. Set up **Viessmann ViCare** under *Settings → Devices & services*, following
+>    its [documentation](https://www.home-assistant.io/integrations/vicare/)
+>    (it needs a Viessmann API client ID). If it is already set up, restart or
+>    reload it.
+> 3. Check that the devices **Room 0**, **Room 1**, … appear. The numbers are the
+>    same room indices that ViCare Rooms uses.
+> 4. Note the names you gave your rooms and the entity IDs you use. Then delete
+>    **ViCare Rooms** under *Settings → Devices & services*, remove it in HACS and
+>    restart Home Assistant. Also remove a `vicare_rooms:` entry from
+>    `configuration.yaml` if you still have one.
+> 5. Redo by hand, because nothing is migrated: room names and areas, entity IDs
+>    in automations, scripts and dashboards (the core entities are new ones), and
+>    any customisations. Recorded history is not moved by these steps.
+>
+> Also different: the core integration polls every 60 seconds per gateway
+> (ViCare Rooms: every 5 minutes), and Viessmann limits each API client to 1,450
+> calls per day.
+>
+> [Deutsche Fassung](#deutsch)
 
 Home Assistant custom integration that exposes **per-room temperature, humidity
 and heating setpoints** from a Viessmann **Smart RoomControl** (ViCare room control)
@@ -19,9 +47,9 @@ as proper sensor entities — one device per room.
 
 ## What it does
 
-The official [ViCare integration](https://www.home-assistant.io/integrations/vicare/)
-does not expose the room values of a Smart RoomControl. This integration fills that
-gap: it reads the `rooms.*.sensors.temperature` / `rooms.*.sensors.humidity` features
+This integration was written when the official
+[ViCare integration](https://www.home-assistant.io/integrations/vicare/) did not
+expose the room values of a Smart RoomControl (see the notice above). It reads the `rooms.*.sensors.temperature` / `rooms.*.sensors.humidity` features
 of the RoomControl device directly from the Viessmann API and creates:
 
 - one **device per room** (linked to a "ViCare RoomControl" hub device),
@@ -144,9 +172,49 @@ This project is not affiliated with Viessmann. Use at your own risk.
 
 ## Deutsch
 
+> [!WARNING]
+> **Veraltet, keine Weiterentwicklung.** Bitte stattdessen die in Home Assistant
+> enthaltene [ViCare-Integration](https://www.home-assistant.io/integrations/vicare/)
+> verwenden. **Ab Home Assistant 2026.12.0** liefert sie je Raum des Smart
+> RoomControl: **Temperatur**, **Luftfeuchtigkeit**, **Fenster** (Fenster-offen-
+> Erkennung) und **Kondensationsrisiko**.
+>
+> **Nicht in der Core-Integration enthalten** (geprüft am 25.12.2026 gegen 2026.12.3
+> und den Entwicklungsstand):
+>
+> - die Soll-Temperatur-Sensoren **Normaltemperatur** und **Reduzierte Temperatur**.
+>   Dafür gibt es keinen Ersatz. Wer sie in Dashboards oder Automationen braucht,
+>   sollte das vor dem Entfernen bedenken.
+> - RoomControl-Geräte mit dem Modell `E3_RoomControl_One_522`, das die
+>   Core-Integration als nicht unterstützt überspringt.
+>
+> ### Umstieg
+>
+> 1. Home Assistant auf 2026.12.0 oder neuer aktualisieren.
+> 2. **Viessmann ViCare** unter *Einstellungen → Geräte & Dienste* nach der
+>    [Dokumentation](https://www.home-assistant.io/integrations/vicare/) einrichten
+>    (dafür ist eine Client-ID der Viessmann-API nötig). Ist sie schon eingerichtet,
+>    neu starten oder neu laden.
+> 3. Prüfen, ob die Raum-Geräte erscheinen (**Room 0**, **Room 1**, …; der
+>    angezeigte Name kann je nach Sprache abweichen). Die Nummern sind dieselben
+>    Raum-Indizes wie bei ViCare Rooms.
+> 4. Eigene Raumnamen und verwendete Entity-IDs notieren. Dann **ViCare Rooms** unter
+>    *Einstellungen → Geräte & Dienste* löschen, in HACS entfernen und Home Assistant
+>    neu starten. Einen noch vorhandenen Eintrag `vicare_rooms:` aus
+>    `configuration.yaml` entfernen.
+> 5. Von Hand neu anpassen, da nichts migriert wird: Raumnamen und Bereiche,
+>    Entity-IDs in Automationen, Skripten und Dashboards (die Core-Entitäten sind
+>    neu) sowie eigene Anpassungen. Der aufgezeichnete Verlauf wird dabei nicht
+>    übernommen.
+>
+> Außerdem anders: Die Core-Integration fragt alle 60 Sekunden je Gateway ab
+> (ViCare Rooms: alle 5 Minuten), und Viessmann begrenzt jeden API-Client auf
+> 1.450 Aufrufe pro Tag.
+
 Home-Assistant-Integration, die die **Raumtemperaturen und -luftfeuchten** eines
 Viessmann **Smart RoomControl** als Sensoren bereitstellt — ein Gerät pro Raum.
-Die offizielle ViCare-Integration bietet diese Werte nicht an.
+Sie entstand, als die offizielle ViCare-Integration diese Werte noch nicht anbot
+(siehe Hinweis oben).
 
 Zusätzlich gibt es je geregeltem Raum die in der ViCare-App eingestellten
 Soll-Temperaturen als Sensoren **Normaltemperatur** und **Reduzierte Temperatur**.
